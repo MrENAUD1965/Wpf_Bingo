@@ -1,0 +1,67 @@
+<Window x:Class="Wpf_Bingo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WPF Bingo" Height="1000" Width="1222"
+        Background="#F5F5F5">
+    <DockPanel>
+        <!-- Top Control Panel -->
+        <Border DockPanel.Dock="Top" Background="#2C3E50" Padding="20" CornerRadius="0,0,8,8">
+            <StackPanel>
+                <!-- Title -->
+                <TextBlock Text="BINGO Game" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,15" TextAlignment="Center"/>
+
+                <!-- Main Controls Row -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,15" HorizontalAlignment="Center">
+                    <!-- Cards count selector added -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                        <TextBlock Text="Cards:" Foreground="White" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="CardsCountSelector" Width="80" Padding="6" VerticalAlignment="Center"
+                                  SelectionChanged="CardsCountSelector_SelectionChanged"/>
+                    </StackPanel>
+
+                    <Button x:Name="DrawButton" Content="Draw Number" Padding="15,10" FontSize="14" FontWeight="Bold" 
+                            Background="#27AE60" Foreground="White" Click="DrawButton_Click" Cursor="Hand" MinWidth="120" />
+                    <Button x:Name="ResetButton" Content="Reset Cards" Padding="15,10" FontSize="14" FontWeight="Bold" 
+                            Background="#E74C3C" Foreground="White" Click="ResetButton_Click" Cursor="Hand" MinWidth="120" Margin="20,0,0,0"/>
+
+                    <Separator Background="White" Opacity="0.3" Width="2" Margin="20,0,0,0"/>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                        <TextBlock Text="Drawn:" FontSize="13" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DrawnCount" Text="0" FontSize="13" Foreground="#F1C40F" FontWeight="Bold" 
+                                   VerticalAlignment="Center" MinWidth="30" Margin="10,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <!-- rest of XAML unchanged -->
+                
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content: Cards and Drawn Numbers -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="349*"/>
+                <RowDefinition Height="497*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Bingo Cards -->
+            <ScrollViewer Grid.Column="0" Padding="20" Grid.RowSpan="2">
+                <!-- Use UniformGrid so cards can be laid out in a square -->
+                <UniformGrid x:Name="CardsPanel" Rows="1" Columns="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </ScrollViewer>
+
+            <!-- Drawn Numbers Panel -->
+            <Border Grid.Column="1" Background="White" Margin="10,10,10,10" Padding="15" CornerRadius="8" MinWidth="200" Grid.RowSpan="2">
+                <StackPanel>
+                    <TextBlock Text="Drawn Numbers" FontSize="14" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,10" TextAlignment="Center"/>
+                    <ListBox x:Name="DrawnNumbersListBox" MaxHeight="600" MinWidth="180" Background="#F8F9FA" 
+                             BorderBrush="#BDC3C7" Padding="10"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
